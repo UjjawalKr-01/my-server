@@ -14,7 +14,7 @@ def one_request():
     start = time.perf_counter()
     try:
         with socket.create_connection(("127.0.0.1", PORT), timeout=10) as s:
-            s.sendall(b"GET /about HTTP/1.1\r\nHost: localhost\r\n\r\n")
+            s.sendall(b"GET / HTTP/1.1\r\nHost: localhost\r\n\r\n")
             data = b""
             while True:
                 chunk = s.recv(4096)
